@@ -1,0 +1,63 @@
+-- Auto Speed GUI for Delta Executor (2026 Working)
+-- Drag GUI, ketik speed, klik SET → permanen sampai tutup atau respawn
+
+local player = game.Players.LocalPlayer
+local RunService = game:GetService("RunService")
+
+-- Buat ScreenGui
+local sg = Instance.new("ScreenGui")
+sg.Name = "SpeedGUI_Delta"
+sg.ResetOnSpawn = false
+sg.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame utama (draggable)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 150)
+frame.Position = UDim2.new(0.5, -110, 0.3, -75)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = sg
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = frame
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 220, 100)
+stroke.Thickness = 2
+stroke.Parent = frame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundTransparency = 1
+title.Text = "⚡ CUSTOM SPEED ⚡"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+-- TextBox untuk input speed
+local textbox = Instance.new("TextBox")
+textbox.Size = UDim2.new(0.8, 0, 0, 35)
+textbox.Position = UDim2.new(0.1, 0, 0.25, 0)
+textbox.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+textbox.BorderSizePixel = 0
+textbox.PlaceholderText = "Masukkan speed (16-500)"
+textbox.Text = "50"
+textbox.TextColor3 = Color3.new(1,1,1)
+textbox.PlaceholderColor3 = Color3.fromRGB(160,160,160)
+textbox.TextScaled = true
+textbox.Font = Enum.Font.Gotham
+textbox.Parent = frame
+
+local tbCorner = Instance.new("UICorner")
+tbCorner.CornerRadius = UDim.new(0, 8)
+tbCorner.Parent = textbox
+
+-- Button SET
+local setBtn = Instance.new("TextButton")
+setBtn.Size = UDim2.new(0.8, 0, 0, 35)
+setBtn
